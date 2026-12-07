@@ -18,9 +18,12 @@ SENTENCE = (
 )
 
 
+MAX_CHARS = 280
+
+
 def main() -> int:
     # Gate: one line, 1-280 characters, not whitespace-only.
-    if not 1 <= len(SENTENCE) <= 280 or not SENTENCE.strip() or "\n" in SENTENCE:
+    if not 1 <= len(SENTENCE) <= MAX_CHARS or not SENTENCE.strip() or "\n" in SENTENCE:
         print("sentence must be 1-280 characters", file=sys.stderr)
         return 1
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
